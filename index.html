@@ -2,395 +2,63 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>শুভ বিবাহ | সুজিত ও শতরূপা</title>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
-@import url('https://googleapis.com');
-:root {
-  --velvet: #4a0610;
-  --gold: #b88a28;
-  --champagne: #e5c675;
-  --ivory: #fcf9f2;
-  --parchment: #f5efe3;
-  --ink: #241214;
-  --taupe: #6b4c4f;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  background: radial-gradient(circle at top, #4d0712 0%, #1c0205 100%);
-  font-family: 'Noto Serif Bengali', serif;
-  color: var(--ink);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 16px 12px;
-}
-#open-toggle { display: none; }
-#envelope-cover {
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle, #520814 0%, #1f0206 100%);
-  z-index: 9999;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  transition: opacity 0.7s ease, visibility 0.7s ease;
-}
-#open-toggle:checked ~ #envelope-cover {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.env-card {
-  width: 100%;
-  max-width: 400px;
-  background: linear-gradient(160deg, #fcf9f2 0%, #efe6d5 100%);
-  border-radius: 10px;
-  padding: 40px 24px 34px;
-  text-align: center;
-  position: relative;
-  box-shadow: 0 25px 60px rgba(0,0,0,0.85), inset 0 0 0 1.5px var(--gold);
-  border: 7px solid var(--ivory);
-  cursor: pointer;
-  display: block;
-}
-.env-flap {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 135px;
-  background: linear-gradient(180deg, #e6d8be 0%, #f5ede0 100%);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  border-bottom: 1px solid rgba(184,138,40,0.35);
-}
-.wax-seal {
-  position: relative;
-  z-index: 2;
-  width: 82px;
-  height: 82px;
-  margin: 54px auto 18px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, #8c1426, #4a0610);
-  border: 2.5px solid var(--champagne);
-  box-shadow: 0 10px 24px rgba(0,0,0,0.45);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: var(--champagne);
-  font-size: 1.7rem;
-}
-.env-names {
-  font-family: 'Galada', cursive;
-  font-size: 2.3rem;
-  color: var(--velvet);
-  margin: 6px 0;
-}
-.env-mantra {
-  font-size: 0.85rem;
-  color: var(--taupe);
-  margin-bottom: 18px;
-}
-.open-pill {
-  display: inline-block;
-  padding: 11px 28px;
-  background: var(--velvet);
-  color: var(--champagne);
-  border: 1.5px solid var(--gold);
-  border-radius: 30px;
-  font-family: 'Hind Siliguri', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  box-shadow: 0 6px 16px rgba(74,6,16,0.35);
-}
-.sheet {
-  width: 100%;
-  max-width: 540px;
-  background: var(--ivory);
-  border-radius: 8px;
-  box-shadow: 0 25px 60px rgba(0,0,0,0.75);
-  border: 1px solid var(--gold);
-  padding: 10px;
-  margin: 8px 0 40px;
-}
-.frame {
-  border: 1.5px solid var(--gold);
-  border-radius: 4px;
-  padding: 32px 22px;
-  position: relative;
-}
-.sacred {
-  text-align: center;
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: var(--velvet);
-}
-.verse {
-  text-align: center;
-  font-size: 0.82rem;
-  color: var(--taupe);
-  margin: 4px 0 22px;
-}
-.arch {
-  width: 230px;
-  height: 295px;
-  margin: 0 auto 24px;
-  padding: 5px;
-  border: 1.5px solid var(--gold);
-  border-radius: 120px 120px 4px 4px;
-  background: #fff;
-  box-shadow: 0 12px 28px rgba(74,6,16,0.14);
-}
-.arch img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 115px 115px 2px 2px;
-  display: block;
-}
-.headline { text-align: center; margin-bottom: 12px; }
-.tag {
-  font-family: 'Hind Siliguri', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 2px;
-  color: var(--gold);
-  margin-bottom: 6px;
-}
-.names {
-  font-family: 'Galada', cursive;
-  font-size: 2.5rem;
-  color: var(--velvet);
-  line-height: 1.25;
-}
-.names span {
-  display: block;
-  font-size: 1.35rem;
-  color: var(--gold);
-}
-.divider {
-  text-align: center;
-  color: var(--gold);
-  margin: 18px 0;
-  letter-spacing: 8px;
-}
-.audio-bar {
-  background: var(--parchment);
-  border: 1px solid rgba(184,138,40,0.45);
-  border-radius: 8px;
-  padding: 12px;
-  margin: 16px 0 22px;
-  text-align: center;
-}
-.audio-label {
-  font-family: 'Hind Siliguri', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--velvet);
-  margin-bottom: 8px;
-}
-audio {
-  width: 100%;
-  height: 36px;
-}
-.grid {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin: 20px 0;
-}
-.box {
-  background: #fff;
-  border: 1px solid rgba(184,138,40,0.38);
-  border-left: 3.5px solid var(--velvet);
-  border-radius: 6px;
-  padding: 16px 18px;
-}
-.side {
-  font-family: 'Hind Siliguri', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--gold);
-}
-.pname {
-  font-size: 1.28rem;
-  font-weight: 700;
-  color: var(--velvet);
-  margin: 2px 0 6px;
-}
-.bio {
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-.invite-msg {
-  font-size: 0.94rem;
-  line-height: 1.85;
-  text-align: justify;
-  background: var(--parchment);
-  padding: 18px;
-  border-radius: 6px;
-  border: 1px solid rgba(184,138,40,0.25);
-  margin: 20px 0;
-}
-.video-sec { margin: 26px 0; text-align: center; }
-.v-head {
-  font-family: 'Galada', cursive;
-  font-size: 1.75rem;
-  color: var(--velvet);
-}
-.v-sub {
-  font-size: 0.84rem;
-  color: var(--taupe);
-  margin-bottom: 12px;
-}
-.v-wrap {
-  position: relative;
-  padding-bottom: 56.25%;
-  height: 0;
-  overflow: hidden;
-  border-radius: 6px;
-  border: 1.5px solid var(--gold);
-  background: #000;
-}
-.v-wrap iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-.events {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin: 22px 0;
-}
-.ev-card {
-  background: var(--velvet);
-  color: var(--ivory);
-  border: 1px solid var(--gold);
-  border-radius: 6px;
-  padding: 20px 16px;
-  text-align: center;
-}
-.ev-title {
-  font-size: 1.18rem;
-  font-weight: 700;
-  color: var(--champagne);
-  margin-bottom: 8px;
-}
-.ev-info {
-  font-size: 0.92rem;
-  line-height: 1.75;
-}
-.map-link {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 9px 22px;
-  background: var(--champagne);
-  color: var(--velvet);
-  text-decoration: none;
-  font-family: 'Hind Siliguri', sans-serif;
-  font-weight: 700;
-  font-size: 0.88rem;
-  border-radius: 4px;
-}
-.note {
-  text-align: center;
-  font-size: 0.84rem;
-  color: var(--taupe);
-  font-style: italic;
-  margin-top: 18px;
-}
-.footer {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(184,138,40,0.4);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  font-size: 0.88rem;
-  line-height: 1.65;
-}
-.f-right { text-align: right; }
-.f-bold { font-weight: 700; color: var(--velvet); }
-@media (max-width: 420px) {
-  .names { font-size: 2.15rem; }
-  .frame { padding: 26px 15px; }
-  .footer { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
-  .f-right { text-align: center; }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at top,#4d0712,#1c0205);font-family:'Noto Serif Bengali',serif;color:#241214;display:flex;justify-content:center;padding:16px 12px}
+.sheet{width:100%;max-width:540px;background:#fcf9f2;border-radius:8px;box-shadow:0 25px 60px rgba(0,0,0,.75);border:1px solid #b88a28;padding:10px;margin:8px 0 40px}
+.frame{border:1.5px solid #b88a28;border-radius:4px;padding:30px 18px}
+.sacred{text-align:center;font-size:.95rem;font-weight:700;color:#4a0610}
+.verse{text-align:center;font-size:.82rem;color:#6b4c4f;margin:4px 0 20px}
+.arch{width:230px;height:295px;margin:0 auto 22px;padding:5px;border:1.5px solid #b88a28;border-radius:120px 120px 4px 4px;background:#fff}
+.arch img{width:100%;height:100%;object-fit:cover;border-radius:115px 115px 2px 2px;display:block}
+.head{text-align:center}
+.tag{font-family:'Hind Siliguri',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:2px;color:#b88a28;margin-bottom:6px}
+.names{font-family:'Galada',cursive;font-size:2.45rem;color:#4a0610;line-height:1.25}
+.names span{display:block;font-size:1.3rem;color:#b88a28}
+.div{text-align:center;color:#b88a28;margin:16px 0;letter-spacing:8px}
+.aud{background:#f5efe3;border:1px solid rgba(184,138,40,.45);border-radius:8px;padding:12px;margin:16px 0 20px;text-align:center}
+.albl{font-family:'Hind Siliguri',sans-serif;font-size:.88rem;font-weight:700;color:#4a0610;margin-bottom:8px}
+audio{width:100%;height:38px}
+.box{background:#fff;border:1px solid rgba(184,138,40,.38);border-left:3.5px solid #4a0610;border-radius:6px;padding:15px 16px;margin-bottom:14px}
+.side{font-family:'Hind Siliguri',sans-serif;font-size:.82rem;font-weight:700;color:#b88a28}
+.pname{font-size:1.25rem;font-weight:700;color:#4a0610;margin:2px 0 6px}
+.bio{font-size:.9rem;line-height:1.65}
+.msg{font-size:.94rem;line-height:1.85;text-align:justify;background:#f5efe3;padding:16px;border-radius:6px;border:1px solid rgba(184,138,40,.25);margin:20px 0}
+.vsec{margin:24px 0;text-align:center}
+.vh{font-family:'Galada',cursive;font-size:1.75rem;color:#4a0610}
+.vs{font-size:.84rem;color:#6b4c4f;margin-bottom:12px}
+.vw{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:6px;border:1.5px solid #b88a28;background:#000}
+.vw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ev{background:#4a0610;color:#fcf9f2;border:1px solid #b88a28;border-radius:6px;padding:20px 15px;text-align:center;margin-bottom:14px}
+.evt{font-size:1.18rem;font-weight:700;color:#e5c675;margin-bottom:8px}
+.evi{font-size:.92rem;line-height:1.75}
+.btn{display:inline-block;margin-top:14px;padding:9px 22px;background:#e5c675;color:#4a0610;text-decoration:none;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:.88rem;border-radius:4px}
+.note{text-align:center;font-size:.84rem;color:#6b4c4f;font-style:italic;margin-top:18px}
+.ftr{margin-top:18px;padding-top:15px;border-top:1px solid rgba(184,138,40,.4);display:flex;justify-content:space-between;align-items:flex-end;font-size:.88rem;line-height:1.65}
+.fr{text-align:right}
+.fb{font-weight:700;color:#4a0610}
+@media(max-width:420px){.names{font-size:2.1rem}.ftr{flex-direction:column;align-items:center;text-align:center;gap:12px}.fr{text-align:center}}
 </style>
 </head>
 <body>
-<input type="checkbox" id="open-toggle">
-<div id="envelope-cover">
-  <label for="open-toggle" class="env-card">
-    <div class="env-flap"></div>
-    <div class="wax-seal">卐</div>
-    <div class="env-names">সুজিত ও শতরূপা</div>
-    <div class="env-mantra">॥ শ্রীশ্রী প্রজাপতয়ে নমঃ ॥</div>
-    <div class="open-pill">আমন্ত্রণপত্র খুলুন</div>
-  </label>
-</div>
-<div class="sheet">
-  <div class="frame">
-    <div class="sacred">॥ শ্রীশ্রী প্রজাপতয়ে নমঃ ॥</div>
-    <div class="verse">যদিদং হৃদয়ং মমঃ ।। তদিদং হৃদয়ং তবঃ ।।</div>
-    <div class="arch">
-      <img src="sujit%20and%20satarupa.jpg" alt="সুজিত ও শতরূপা">
-    </div>
-    <div class="headline">
-      <div class="tag">শুভ বিবাহের সাদর আমন্ত্রণ</div>
-      <h1 class="names">
-        কল্যাণীয় সুজিত
-        <span>এবং</span>
-        কল্যাণীয়া শতরূপা
-      </h1>
-    </div>
-    <div class="divider">❖ ❖ ❖</div>
-    <div class="audio-bar">
-      <div class="audio-label">শুভ বিবাহের মঙ্গল সুর (প্লে করুন)</div>
-      <audio controls loop preload="auto">
-        <source src="song.mp3" type="audio/mpeg">
-      </audio>
-    </div>
-    <div class="grid">
-      <div class="box">
-        <div class="side">টোপোর পক্ষ</div>
-        <div class="pname">কল্যাণীয় সুজিত</div>
-        <div class="bio">
-          <b>পিতা:</b> শ্রী রবীন্দ্রনাথ কর্মকার<br>
-          <b>মাতা:</b> শ্রীমতী শিখা কর্মকার<br>
-          <b>দাদা:</b> শ্রী সুদীপ কর্মকার<br>
-          <b>নিবাস:</b> হবিবপুর, কালিতেলীর চক, মেদিনীপুর, জেলা- পশ্চিম মেদিনীপুর
-        </div>
-      </div>
-      <div class="box">
-        <div class="side">মুকুট পক্ষ</div>
-        <div class="pname">কল্যাণীয়া শতরূপা</div>
-        <div class="bio">
-          <b>পিতা:</b> স্বর্গীয় গোপাল চন্দ্র কুণ্ডু<br>
-          <b>মাতা:</b> শ্রীমতী লক্ষ্মীপ্রিয়া কুণ্ডু<br>
-          <b>দাদা:</b> শ্রী শুভদীপ কুণ্ডু<br>
-          <b>নিবাস:</b> হবিবপুর, বড়ামথান, পোঃ- মেদিনীপুর, জেলা- পশ্চিম মেদিনীপুর
-        </div>
-      </div>
-    </div>
-    <div class="invite-msg">
-      মহাশয়/মহাশয়া,<br>
-      সানাইয়ের মুখরিত সুর, রজনীগন্ধার সুবাস, গুরুজনদের আশীর্বাদ, শঙ্খধ্বনি আর উলুধ্বনির মধ্যে প্রতিষ্ঠিত হবে মঙ্গল ঘট। প্রজাপতি ঋষির আশীর্বাদে আর অগ্নিদেবতাকে সাক্ষী রেখে আগামী <b>১৬ই ফাল্গুন, ১৪৩৩ (ইং- ১লা মার্চ, ২০২৭) সোমবার</b> আমাদের কনিষ্ঠ পুত্র <b>আয়ুষ্মান সুজিত</b>-এর সহিত হবিবপুর বড়ামথান, মেদিনীপুর শহর নিবাসী স্বর্গীয় গোপাল চন্দ্র কুণ্ডু মহাশয়ের একমাত্র কন্যা <b>আয়ুষ্মতী শতরূপা</b>-র শুভ বিবাহ সুসম্পন্ন হইবে।
-    </div>
-    <div class="video-sec">
-      <div class="v-head">আমাদের পথচলা</div>
-      <div class="v-sub">রিলেশনশিপ থেকে শুভ রেজিস্ট্রির কিছু মধুর মুহূর্ত</div>
-      <div class="v-wrap">
-        <iframe src="https://youtube.com" title="Sujit and Satarupa" allowfullscreen></iframe>
-      </div>
-    </div>
-    <div class="events">
-      <div class="ev-card">
-        <div class="ev-title">গাত্রহরিদ্রা ও শুভবিবাহ</div>
-        <div class="ev-info">
-          <b>তারিখ:</b> ১৬ই ফাল্গুন, ১৪৩৩ (ইং- ১লা মার্চ, ২০২৭), সোমবার<br>
+<div class="sheet"><div class="frame">
+<div class="sacred">॥ শ্রীশ্রী প্রজাপতয়ে নমঃ ॥</div>
+<div class="verse">যদিদং হৃদয়ং মমঃ ।। তদিদং হৃদয়ং তবঃ ।।</div>
+<div class="arch"><img src="sujit%20and%20satarupa.jpg" alt="সুজিত ও শতরূপা"></div>
+<div class="head"><div class="tag">শুভ বিবাহের সাদর আমন্ত্রণ</div><h1 class="names">কল্যাণীয় সুজিত<span>এবং</span>কল্যাণীয়া শতরূপা</h1></div>
+<div class="div">❖ ❖ ❖</div>
+<div class="aud"><div class="albl">শুভ বিবাহের মঙ্গল সুর (প্লে করুন)</div><audio controls loop preload="auto"><source src="song.mp3" type="audio/mpeg"></audio></div>
+<div class="box"><div class="side">টোপোর পক্ষ</div><div class="pname">কল্যাণীয় সুজিত</div><div class="bio"><b>পিতা:</b> শ্রী রবীন্দ্রনাথ কর্মকার<br><b>মাতা:</b> শ্রীমতী শিখা কর্মকার<br><b>দাদা:</b> শ্রী সুদীপ কর্মকার<br><b>নিবাস:</b> হবিবপুর, কালিতেলীর চক, মেদিনীপুর, জেলা- পশ্চিম মেদিনীপুর</div></div>
+<div class="box"><div class="side">মুকুট পক্ষ</div><div class="pname">কল্যাণীয়া শতরূপা</div><div class="bio"><b>পিতা:</b> স্বর্গীয় গোপাল চন্দ্র কুণ্ডু<br><b>মাতা:</b> শ্রীমতী লক্ষ্মীপ্রিয়া কুণ্ডু<br><b>দাদা:</b> শ্রী শুভদীপ কুণ্ডু<br><b>নিবাস:</b> হবিবপুর, বড়ামথান, পোঃ- মেদিনীপুর, জেলা- পশ্চিম মেদিনীপুর</div></div>
+<div class="msg">মহাশয়/মহাশয়া,<br>সানাইয়ের মুখরিত সুর, রজনীগন্ধার সুবাস, গুরুজনদের আশীর্বাদ, শঙ্খধ্বনি আর উলুধ্বনির মধ্যে প্রতিষ্ঠিত হবে মঙ্গল ঘট। প্রজাপতি ঋষির আশীর্বাদে আর অগ্নিদেবতাকে সাক্ষী রেখে আগামী <b>১৬ই ফাল্গুন, ১৪৩৩ (ইং- ১লা মার্চ, ২০২৭) সোমবার</b> আমাদের কনিষ্ঠ পুত্র <b>আয়ুষ্মান সুজিত</b>-এর সহিত হবিবপুর বড়ামথান, মেদিনীপুর শহর নিবাসী স্বর্গীয় গোপাল চন্দ্র কুণ্ডু মহাশয়ের একমাত্র কন্যা <b>আয়ুষ্মতী শতরূপা</b>-র শুভ বিবাহ সুসম্পন্ন হইবে।</div>
+<div class="vsec"><div class="vh">আমাদের পথচলা</div><div class="vs">রিলেশনশিপ থেকে শুভ রেজিস্ট্রির কিছু মধুর মুহূর্ত</div><div class="vw"><iframe src="https://youtube.com" title="Sujit and Satarupa" allowfullscreen></iframe></div></div>
+<div class="ev"><div class="evt">গাত্রহরিদ্রা ও শুভবিবাহ</div><div class="evi"><b>তারিখ:</b> ১৬ই ফাল্গুন, ১৪৩৩ (ইং- ১লা মার্চ, ২০২৭), সোমবার<br><b>বিবাহবাসর:</b> প্রিয়জন লজ, তোড়াপাড়া, মেদিনীপুর শহর</div></div>
+<div class="ev"><div class="evt">প্রীতিভোজ</div><div class="evi"><b>তারিখ:</b> ১৭ই ফাল্গুন, ১৪৩৩ (ইং- ২রা মার্চ, ২০২৭), মঙ্গলবার<br><b>সময়:</b> রাত্রি ৮ ঘটিকায়<br><b>স্থান:</b> প্রিয়জন লজ, তোড়াপাড়া, মেদিনীপুর শহর</div><a href="https://goo.gl" target="_blank" class="btn">ভেন্যু লোকেশন (Google Maps)</a></div>
+<div class="note">পত্রের দ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।</div>
+<div class="ftr"><div><span class="fb">ঠিকানা:</span><br>হবিবপুর, কালিতেলীর চক<br>মেদিনীপুর</div><div class="fr"><span class="fb">বিনীত / বিনীতা</span><br>শ্রী রবীন্দ্রনাথ কর্মকার<br>শ্রীমতী শিখা কর্মকার</div></div>
+</div></div>
+</body>
+</html>
