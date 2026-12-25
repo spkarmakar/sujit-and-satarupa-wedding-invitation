@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শুভ বিবাহ | সুজিত ও শতরূপা</title>
+<style>
+@import url('https://googleapis.com');
+:root {
+    --velvet-maroon: #4a0610;
+    --antique-gold: #b88a28;
+    --champagne-gold: #e5c675;
+    --ivory-silk: #fcf9f2;
+    --warm-parchment: #f5efe3;
+    --charcoal-ink: #241214;
+    --subtle-taupe: #6b4c4f;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background-color: #210207;
+    background-image: radial-gradient(circle at top center, #4d0712 0%, #1c0205 100%);
+    font-family: 'Noto Serif Bengali', serif;
+    color: var(--charcoal-ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 18px 14px;
+    overflow-x: hidden;
+}
+#envelope-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #520814 0%, #1f0206 100%);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+#envelope-screen.opened {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.envelope-box {
+    width: 100%;
+    max-width: 410px;
+    background: linear-gradient(160deg, #fcf9f2 0%, #efe6d5 100%);
+    border-radius: 10px;
+    padding: 45px 28px 38px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), inset 0 0 0 1.5px var(--antique-gold);
+    border: 8px solid var(--ivory-silk);
+    cursor: pointer;
+}
+.envelope-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 140px;
+    background: linear-gradient(180deg, #e6d8be 0%, #f5ede0 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-bottom: 1px solid rgba(184, 138, 40, 0.35);
+    z-index: 1;
+}
+.wax-seal {
+    position: relative;
+    z-index: 2;
+    width: 84px;
+    height: 84px;
+    margin: 58px auto 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #8c1426, #4a0610);
+    border: 2.5px solid var(--champagne-gold);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--champagne-gold);
+    font-size: 1.7rem;
+}
+.tap-label {
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    color: var(--subtle-taupe);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+.env-couple {
+    font-family: 'Galada', cursive;
+    font-size: 2.35rem;
+    color: var(--velvet-maroon);
+    margin-bottom: 6px;
+}
+.env-sub {
+    font-size: 0.86rem;
+    color: var(--subtle-taupe);
+}
+.invitation-sheet {
+    width: 100%;
+    max-width: 540px;
+    background-color: var(--ivory-silk);
+    border-radius: 8px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--antique-gold);
+    padding: 10px;
+    margin: 8px 0 75px;
+}
+.gold-frame {
+    border: 1.5px solid var(--antique-gold);
+    border-radius: 4px;
+    padding: 36px 26px;
+    position: relative;
+    background: var(--ivory-silk);
+}
+.gold-frame::before, .gold-frame::after {
+    content: "❖";
+    position: absolute;
+    color: var(--antique-gold);
+    font-size: 1rem;
+}
+.gold-frame::before { top: 10px; left: 12px; }
+.gold-frame::after { top: 10px; right: 12px; }
+.sacred-header {
+    text-align: center;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--velvet-maroon);
+}
+.sacred-verse {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--subtle-taupe);
+    margin-top: 4px;
+    margin-bottom: 24px;
+}
+.portrait-arch {
+    width: 235px;
+    height: 300px;
+    margin: 0 auto 26px;
+    padding: 5px;
+    border: 1.5px solid var(--antique-gold);
+    border-radius: 120px 120px 4px 4px;
+    background: #ffffff;
+    box-shadow: 0 14px 30px rgba(74, 6, 16, 0.12);
+}
+.portrait-arch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 115px 115px 2px 2px;
+    display: block;
+}
+.title-block {
+    text-align: center;
+    margin-bottom: 12px;
+}
+.occasion-tag {
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--antique-gold);
+    margin-bottom: 6px;
+}
+.main-names {
+    font-family: 'Galada', cursive;
+    font-size: 2.55rem;
+    color: var(--velvet-maroon);
+    line-height: 1.25;
+}
+.main-names span {
+    display: block;
+    font-size: 1.35rem;
+    color: var(--antique-gold);
+    margin: 2px 0;
+}
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: var(--antique-gold);
+    font-size: 0.85rem;
+}
+.divider::before, .divider::after {
+    content: "";
+    height: 1px;
+    width: 80px;
+    background: linear-gradient(to right, transparent, var(--antique-gold), transparent);
+}
+.lineage-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 22px 0;
+}
+.lineage-card {
+    background: #ffffff;
+    border: 1px solid rgba(184, 138, 40, 0.38);
+    border-left: 3px solid var(--velvet-maroon);
+    border-radius: 6px;
+    padding: 16px 20px;
+    text-align: left;
+}
+.side-label {
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--antique-gold);
+    margin-bottom: 2px;
+}
+.groom-bride-name {
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--velvet-maroon);
+    margin-bottom: 6px;
+}
+.lineage-details {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--charcoal-ink);
+}
+.formal-invite {
+    font-size: 0.94rem;
+    line-height: 1.85;
+    color: var(--charcoal-ink);
+    text-align: justify;
+    background: var(--warm-parchment);
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px solid rgba(184, 138, 40, 0.25);
+    margin: 22px 0;
+}
+.story-section {
+    margin: 28px 0;
+    text-align: center;
+}
+.story-heading {
+    font-family: 'Galada', cursive;
+    font-size: 1.75rem;
+    color: var(--velvet-maroon);
+    margin-bottom: 2px;
+}
+.story-caption {
+    font-size: 0.84rem;
+    color: var(--subtle-taupe);
+    margin-bottom: 14px;
+}
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1.5px solid var(--antique-gold);
+    background: #000;
+}
+.video-container iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+.events-wrapper {
+    margin: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.ceremony-card {
+    background: var(--velvet-maroon);
+    color: var(--ivory-silk);
+    border: 1px solid var(--antique-gold);
+    border-radius: 6px;
+    padding: 22px 18px;
+    text-align: center;
+}
+.ceremony-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--champagne-gold);
+    margin-bottom: 8px;
+}
+.ceremony-info {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: #f7f1e6;
+}
+.direction-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 15px;
+    padding: 9px 24px;
+    background: var(--champagne-gold);
+    color: var(--velvet-maroon);
+    text-decoration: none;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    border-radius: 4px;
+}
+.courtesy-note {
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--subtle-taupe);
+    font-style: italic;
+    margin-top: 20px;
+}
+.host-footer {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(184, 138, 40, 0.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 0.88rem;
+    line-height: 1.65;
+}
+.host-right { text-align: right; }
+.host-heading { font-weight: 700; color: var(--velvet-maroon); }
+.sound-toggle {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 900;
+    display: none;
+    background: var(--velvet-maroon);
+    color: var(--champagne-gold);
+    border: 1px solid var(--antique-gold);
+    border-radius: 30px;
+    padding: 9px 18px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+@media (max-width: 420px) {
+    .main-names { font-size: 2.2rem; }
+    .gold-frame { padding: 28px 16px; }
+    .host-footer { flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+    .host-right { text-align: center; }
+}
+</style>
+</head>
+<body>
+<div id="envelope-screen" onclick="openInvite()">
+    <div class="envelope-box">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">卐</div>
+        <div class="tap-label">আমন্ত্রণপত্র খুলতে ট্যাপ করুন</div>
+        <div class="env-couple">সুজিত ও শতরূপা</div>
+        <div class="env-sub">॥ শ্রীশ্রী প্রজাপতয়ে নমঃ ॥</div>
+    </div>
+</div>
+<div class="invitation-sheet">
+    <div class="gold-frame">
+        <div class="sacred-header">॥ শ্রীশ্রী প্রজাপতয়ে নমঃ ॥</div>
+        <div class="sacred-verse">যদিদং হৃদয়ং মমঃ ।। তদিদং হৃদয়ং তবঃ ।।</div>
+        <div class="portrait-arch">
+            <img src="sujit%20and%20satarupa.jpg" alt="সুজিত ও শতরূপা">
+        </div>
+        <div class="title-block">
+            <div class="occasion-tag">শুভ বিবাহের সাদর আমন্ত্রণ</div>
+            <h1 class="main-names">
+                কল্যাণীয় সুজিত
+                <span>এবং</span>
+                কল্যাণীয়া শতরূপা
+            </h1>
+        </div>
+        <div class="divider">❖</div>
+        <div class="lineage-grid">
+            <div class="lineage-card">
+                <div class="side-label">টোপোর পক্ষ</div>
+                <div class="groom-bride-name">কল্যাণীয় সুজিত</div>
+                <div class="lineage-details">
